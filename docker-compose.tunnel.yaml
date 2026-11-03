@@ -17,6 +17,12 @@ services:
       TZ: ${TZ:-America/New_York}
       CONTAINER_NAME: stikked-app
       HOSTNAME: ${BASE_HOST_NAME:-$HOSTNAME}
+    healthcheck:
+      test: ['CMD', '/usr/local/bin/entrypoint.sh', 'healthcheck']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
     volumes:
       - './volumes/data/stikked:/data'
       - './volumes/config/stikked:/config'
